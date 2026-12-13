@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itcraftjapan.github.io/nemureco-support/sitemap.xml
