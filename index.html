@@ -280,33 +280,39 @@
 <section class="tab" id="tab-contact">
   <div class="ja">
     <h2>お問い合わせ</h2>
-    <p>ご質問・ご要望・不具合のご報告はこちらから。送信ボタンを押すと、メールアプリが開いて内容が入力された状態になります。そのまま送信してください。</p>
+    <p>ご質問・ご要望・不具合のご報告はこちらからお送りください。</p>
     <form class="contact" onsubmit="return sendContact(event,'ja')">
       <label for="c-name-ja">お名前（任意）</label>
       <input id="c-name-ja" type="text" autocomplete="name">
+      <label for="c-email-ja">メールアドレス（返信が必要な場合・任意）</label>
+      <input id="c-email-ja" type="email" autocomplete="email" placeholder="example@mail.com">
       <label for="c-cat-ja">種類</label>
       <select id="c-cat-ja">
         <option>質問</option><option>不具合の報告</option><option>ご要望</option><option>その他</option>
       </select>
       <label for="c-msg-ja">内容</label>
       <textarea id="c-msg-ja" required placeholder="お問い合わせ内容を書いてください"></textarea>
-      <button type="submit">メールで送信</button>
+      <button type="submit">送信する</button>
+      <p class="c-status" role="status" aria-live="polite"></p>
     </form>
     <p style="color:var(--sub)">直接メールでも受け付けています：<a href="mailto:it.craft.jp@gmail.com">it.craft.jp@gmail.com</a></p>
   </div>
   <div class="en">
     <h2>Contact</h2>
-    <p>Questions, requests, and bug reports are welcome. Tapping send opens your mail app with the message pre-filled — just press send there.</p>
+    <p>Questions, requests, and bug reports are welcome.</p>
     <form class="contact" onsubmit="return sendContact(event,'en')">
       <label for="c-name-en">Name (optional)</label>
       <input id="c-name-en" type="text" autocomplete="name">
+      <label for="c-email-en">Email (optional, for replies)</label>
+      <input id="c-email-en" type="email" autocomplete="email" placeholder="example@mail.com">
       <label for="c-cat-en">Category</label>
       <select id="c-cat-en">
         <option>Question</option><option>Bug report</option><option>Feature request</option><option>Other</option>
       </select>
       <label for="c-msg-en">Message</label>
       <textarea id="c-msg-en" required placeholder="Write your message"></textarea>
-      <button type="submit">Send via email</button>
+      <button type="submit">Send</button>
+      <p class="c-status" role="status" aria-live="polite"></p>
     </form>
     <p style="color:var(--sub)">You can also email us directly: <a href="mailto:it.craft.jp@gmail.com">it.craft.jp@gmail.com</a></p>
   </div>
@@ -334,16 +340,47 @@ function setLang(lang){
   try{ localStorage.setItem('lang', lang); }catch(e){}
 }
 
+var WEB3FORMS_ACCESS_KEY = '05ecb391-5f4c-497e-99f9-bdf59779ab26';
 function sendContact(ev, lang){
   ev.preventDefault();
+  var form = ev.target;
+  var btn = form.querySelector('button[type=submit]');
+  var status = form.querySelector('.c-status');
   var name = document.getElementById('c-name-' + lang).value.trim();
+  var email = document.getElementById('c-email-' + lang).value.trim();
   var cat = document.getElementById('c-cat-' + lang).value;
   var msg = document.getElementById('c-msg-' + lang).value.trim();
-  var subject = (lang === 'ja' ? '【お問い合わせ】' : '[Contact] ') + cat;
-  var body = msg + '\n\n---\n' + (name ? name + '\n' : '') +
-             (lang === 'ja' ? 'IT企画 サイトから送信' : 'Sent from the IT Craft Japan site');
-  location.href = 'mailto:it.craft.jp@gmail.com?subject=' +
-    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  if(!msg) return false;
+  btn.disabled = true;
+  btn.textContent = lang === 'ja' ? '送信中…' : 'Sending…';
+  status.textContent = '';
+  var payload = {
+    access_key: WEB3FORMS_ACCESS_KEY,
+    from_name: 'ネムレコ サポートフォーム',
+    subject: '【ネムレコ・' + cat + '】お問い合わせ',
+    'お名前': name || '未入力',
+    '種類': cat,
+    '内容': msg
+  };
+  if(email) payload.email = email;
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify(payload)
+  }).then(function(res){ return res.json().then(function(data){ return {ok: res.ok, data: data}; }); })
+  .then(function(r){
+    if(r.ok && r.data.success){
+      status.textContent = lang === 'ja' ? '送信しました。ありがとうございます。' : 'Sent. Thank you.';
+      form.reset();
+    } else { throw new Error('send failed'); }
+  }).catch(function(){
+    status.textContent = lang === 'ja'
+      ? '送信に失敗しました。下のメールアドレスから直接ご連絡ください。'
+      : 'Failed to send. Please email us directly below.';
+  }).finally(function(){
+    btn.disabled = false;
+    btn.textContent = lang === 'ja' ? '送信する' : 'Send';
+  });
   return false;
 }
 function setTheme(theme){
