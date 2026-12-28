@@ -10,6 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itcraftjapan.github.io/nemureco-support/">
 <link rel="canonical" href="https://itcraftjapan.github.io/nemureco-support/">
+<link rel="alternate" hreflang="ja" href="https://itcraftjapan.github.io/nemureco-support/ja/">
+<link rel="alternate" hreflang="en" href="https://itcraftjapan.github.io/nemureco-support/en/">
+<link rel="alternate" hreflang="ko" href="https://itcraftjapan.github.io/nemureco-support/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://itcraftjapan.github.io/nemureco-support/zh-Hant/">
+<link rel="alternate" hreflang="zh-Hans" href="https://itcraftjapan.github.io/nemureco-support/zh-Hans/">
+<link rel="alternate" hreflang="x-default" href="https://itcraftjapan.github.io/nemureco-support/">
 <style>
   :root{
     --navy:#101a33; --navy2:#16244a; --cream:#f5edd8; --mint:#7fe3c0;
@@ -72,6 +78,10 @@
   body.lang-en .ja{ display:none; }
   body.lang-en .en{ display:block; }
   body.lang-en span.en, body.lang-en a.en{ display:inline; }
+
+  .lang a{ color:#c9d4ee; text-decoration:none; padding:6px 12px; font-size:.9rem; white-space:nowrap; }
+  .lang a.active{ background:var(--mint); color:#0c2a20; font-weight:700; }
+  .lang-links{ flex-wrap:wrap; justify-content:flex-end; }
 </style>
 </head>
 <body>
@@ -87,6 +97,7 @@
           <button id="lang-ja" class="active" onclick="setLang('ja')">日本語</button>
           <button id="lang-en" onclick="setLang('en')">English</button>
         </div>
+        <nav class="lang lang-links" aria-label="Language"><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="en/" hreflang="en" lang="en">English</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav>
         <div class="lang" role="group" aria-label="Theme">
           <button id="theme-light" onclick="setTheme('light')"><span class="ja">ライト</span><span class="en">Light</span></button>
           <button id="theme-dark" onclick="setTheme('dark')"><span class="ja">ダーク</span><span class="en">Dark</span></button>
@@ -395,7 +406,8 @@ function setTheme(theme){
 }
 (function(){
   var hash = location.hash.replace('#','');
-  if(['about','products','support','contact'].includes(hash)) setTab(hash);
+  if(hash === 'privacy') setTab('support');
+  else if(['about','products','support','contact'].includes(hash)) setTab(hash);
   var saved = null;
   try{ saved = localStorage.getItem('lang'); }catch(e){}
   if(saved) setLang(saved);
