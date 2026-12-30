@@ -117,8 +117,8 @@
         <p>日常に寄り添うアプリを作っています</p>
       </div>
       <div class="head-controls">
-        <select class="lang-select" id="lang-select" aria-label="Language" onchange="location.href=this.value+location.hash"><option value="../ja/" lang="ja" selected>日本語</option><option value="../en/" lang="en">English</option><option value="../ko/" lang="ko">한국어</option><option value="../zh-Hant/" lang="zh-Hant">繁體中文</option><option value="../zh-Hans/" lang="zh-Hans">简体中文</option><option value="../es-419/" lang="es-419">Español</option><option value="../pt-BR/" lang="pt-BR">Português</option><option value="../de/" lang="de">Deutsch</option><option value="../fr/" lang="fr">Français</option><option value="../it/" lang="it">Italiano</option><option value="../ar/" lang="ar">العربية</option><option value="../he/" lang="he">עברית</option></select>
-        <div class="lang" role="group" aria-label="Theme">
+        <select class="lang-select" id="lang-select" aria-label="言語" onchange="location.href=this.value+location.hash"><option value="../ja/" lang="ja" selected>日本語</option><option value="../en/" lang="en">English</option><option value="../ko/" lang="ko">한국어</option><option value="../zh-Hant/" lang="zh-Hant">繁體中文</option><option value="../zh-Hans/" lang="zh-Hans">简体中文</option><option value="../es-419/" lang="es-419">Español</option><option value="../pt-BR/" lang="pt-BR">Português</option><option value="../de/" lang="de">Deutsch</option><option value="../fr/" lang="fr">Français</option><option value="../it/" lang="it">Italiano</option><option value="../ar/" lang="ar">العربية</option><option value="../he/" lang="he">עברית</option></select>
+        <div class="lang" role="group" aria-label="テーマ">
           <button id="theme-light" onclick="setTheme('light')">ライト</button>
           <button id="theme-dark" onclick="setTheme('dark')">ダーク</button>
         </div>
@@ -186,7 +186,7 @@
       <li>録音した音声、解析結果（いびき等の分類・グラフ）、設定はすべてお使いの端末内にのみ保存されます。</li>
       <li>録音データや解析結果が外部のサーバーへ送信されることはありません。</li>
       <li>音声の分類（いびき・寝言・寝返り等の判定）は、すべて端末内で行われます。</li>
-      <li>録音した音声は、設定した保存期間（既定14日）を過ぎると自動で削除されます。グラフやイベント情報は残ります。ピン留めした記録の音声は削除されません。</li>
+      <li>録音した音声は、設定した保存期間（既定7日）を過ぎると自動で削除されます。グラフやイベント情報は残ります。ピン留めした記録の音声は削除されません。</li>
       <li>アプリを削除すると、保存されたすべてのデータが端末から削除されます。</li>
     </ul>
     <h3>ヘルスケア連携</h3>
@@ -211,11 +211,11 @@
     <h3>録音は画面をロックしても続きますか？</h3>
     <p>はい。録音を開始して画面をロックしても、録音は継続します。枕元に置き、充電しながら使うのがおすすめです。マイクに布団などが直接触れないようご注意ください。</p>
     <h3>起床アラームとは何ですか？</h3>
-    <p>iOS 26以降の端末で使える機能です。設定した起床時刻にアラームが鳴り、アラームを止めると録音が終了して結果が表示されます。iOS 25以前では、起床後に「おはよう」ボタンで録音を終了してください。</p>
+    <p>iOS 26以降の端末で使える機能です。設定した起床時刻にアラームが鳴り、アラームを止めると録音が終了して結果が表示されます。iOS 25以前では、起床後に「おはよう（停止）」ボタンで録音を終了してください。</p>
     <h3>録音データはどこに保存されますか？</h3>
-    <p>すべて端末内です。外部に送信されることはありません。音声は既定で14日後に自動削除され、グラフとイベント情報だけが残ります。</p>
+    <p>すべて端末内です。外部に送信されることはありません。音声は既定で7日後に自動削除され、グラフとイベント情報だけが残ります。</p>
     <h3>拡張機能は何が解放されますか？</h3>
-    <p>コア機能（録音・分類・グラフ）はすべて無料です。拡張パック（買い切り¥500）で、お気に入り無制限・背景写真カスタマイズ・アイコン変更・音声クリップの共有が解放されます。購入は開発の応援にもなります。</p>
+    <p>コア機能（録音・分類・グラフ）はすべて無料です。拡張パック（買い切り¥500）で、お気に入り無制限・背景写真カスタマイズ・アイコン変更・音声クリップの共有・イベント絞り込みのカスタマイズが解放されます。購入は開発の応援にもなります。</p>
     <h3>機種変更したら購入はどうなりますか？</h3>
     <p>設定画面の「購入を復元」から、同じApple IDで購入を復元できます。</p>
     <h3>分類が正確でないことがあります</h3>
